@@ -1,0 +1,1 @@
+`kubernetes-dns-sync` accepts a configuration file in [TOML format](https://toml.io/en/). The configuration specifies how to discover DNS records and what providers to push the DNS records to. There are four possible sections, each described below.
