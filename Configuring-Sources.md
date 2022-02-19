@@ -9,7 +9,11 @@ cluster's Ingress Controller[s] such as [ingress-nginx](https://github.com/kuber
 Several other sources use [Custom Resources](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/)
 to integrate more closely with specific tools.
 
-## All Available Sources
+All sources can be configured with their own `annotation_filter`.
+This is a simple dictionary-match filter;
+for every key present in the filter, only resources with an exact value match will be considered.
+
+## Resource Support Table
 
 | Source type | Kubernetes Kind | Target APIVersion             | Primary usage |
 |-------------|-----------------|-------------------------------|---------------|
@@ -20,7 +24,7 @@ to integrate more closely with specific tools.
 
 See below sections for more info on each source.
 
-All sources can be configured with their own `annotation_filter`.
+## All Available Sources
 
 ### `ingress`
 
