@@ -21,7 +21,7 @@ txt_owner_id = "dns-sync"
 
 Further example files can be found [in the `configs/` directory](https://github.com/cloudydeno/kubernetes-dns-sync/tree/main/configs).
 
-## Sources
+## Source Blocks
 
 A configuration has one or more `[[source]]` blocks.
 Sources are where the desired DNS names and targets are fetched from.
@@ -35,7 +35,7 @@ For the full list of sources, see [Configuring Sources](Configuring-Sources).
 
 Note: When there are multiple sources, all of the discovered DNS names get combined together into one list.
 
-## Providers
+## Provider Blocks
 
 A configuration has one or more `[[provider]]` blocks.
 Providers are the DNS services that actually serve your DNS records on the Internet.
@@ -47,7 +47,7 @@ Note: When there are multiple providers, each of them are operated on individual
 Each provider will receive the combined DNS names from all configured sources.
 So if a DNS zone exists in more than one provider, the records will get duplicated across them.
 
-## Registries
+## Registry Block
 
 A valid configuration will have exactly one `[registry]` block.
 The registry allows you to have a DNS sync program share a DNS zone with others,
