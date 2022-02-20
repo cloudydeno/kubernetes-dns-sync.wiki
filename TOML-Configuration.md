@@ -46,6 +46,7 @@ For the full list of providers, see [Configuring Providers](Configuring-Provider
 Note: When there are multiple providers, each of them are operated on individually.
 Each provider will receive the combined DNS names from all configured sources.
 So if a DNS zone exists in more than one provider, the records will get duplicated across them.
+Check out [Using Multiple Providers](Using-Multiple-Providers) for more details.
 
 ## Registry Block
 
