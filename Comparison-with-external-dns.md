@@ -1,3 +1,36 @@
+[external-dns](https://github.com/kubernetes-sigs/external-dns)
+is an established project in the Kubernetes ecosystem.
+It's widely used in production environments
+to publish DNS records from all kinds of Kubernetes sources.
+The project was started in 2017 and is owned by the
+[Kubernetes Network Special Interest Group](https://github.com/kubernetes/community/tree/master/sig-network).
+
+Meanwhile, `kubernetes-dns-sync` is a personal project started in 2020
+to solve several problems that `external-dns` had trouble handling.
+Because the codebase is smaller and younger, and supports less providers,
+`kubernetes-dns-sync` can be more easily refactored.
+
+## Project Scopes
+
+As discussed in [#1923 External-dns project scope](https://github.com/kubernetes-sigs/external-dns/issues/1923),
+the primary focus of `external-dns` is managing `A` and `CNAME` records.
+The project focuses on handling as many Kubernetes use-cases as possible
+*as long as* they involve `A` or `CNAME` records.
+
+[octodns](https://github.com/octodns/octodns), a Python project, is referenced
+as an example of a tool better suited for managing more of a DNS zone.
+It doesn't do anything Kubernetes specific and the OSS distribution focuses
+on static records such as redirect domains, email hosting, and `TXT` verifications/SPF.
+The project also supports copying between providers.
+
+`kubernetes-dns-sync` tries to stand in between the two projects.
+We support several common Kubernetes -> DNS use-cases,
+which includes a CRD source to allow for arbitrary records.
+So you can have Ingresses furnishing `CNAME` or `A`/`AAAA` records
+alongside `CRD`s furnishing `MX`s for email and `TXT`s for verifications.
+
+With the scope compromise, a Kubernetes cluster is now capable of managing
+all of the records in a given DNS zone.
 
 ## `TXT` Registry
 
