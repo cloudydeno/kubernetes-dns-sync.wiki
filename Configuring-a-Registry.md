@@ -17,6 +17,8 @@ There are two available registry types:
 If you will be connecting multiple DNS sync programs to one DNS zone,
 make sure the `txt_owner_id` field is unique for each instance!
 
+See also: [How the TXT Registry Works](How-the-TXT-Registry-Works).
+
 Annotated TOML block:
 
 ```toml
