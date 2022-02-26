@@ -56,3 +56,6 @@ txt_owner_id = "mybrand-us-east1"
 ```
 
 And that's it! The providers will be synced in order whenever an `Ingress` resource changes.
+
+Note that `domain_filter` isn't required when setting up multiple providers.
+The filters help explain the provider layout to anyone looking at the configuration.
