@@ -36,3 +36,20 @@ Each field has a meaning:
     When this field is present, other record types are allowed to exist at the same DNS name,
     and the DNS sync daemon owning this `TXT` record will leave them alone.
     If the field is missing then it is treated as managing every record type.
+
+## Interactions with existing records
+
+When `kubernetes-dns-sync` wants to manage a DNS record that it doesn't already have ownership over,
+several things are checked:
+
+1. What other ownership `TXT`s already exist? For each ownership record we understand:
+    1. If the ownership doesn't have any overlapping types (e.g. `TXT` while we want `A`), disregard it.
+    1. If the ownership overlaps, but it's an `owner` value that we are willing to adopt,
+       then we will replace the ownership with our own and continue.
+    1. If the ownership overlaps and isn't adoptable, we'll skip management of the FQDN entirely.
+1. What DNS records types already exist at the FQDN?
+    1. If there's any overlap in types (`A` exists and we want `A`), we'll skip management of those types.
+    1. If the existing records are all of a different type (e.g. `TXT`) then we won't skip our management.
+1. Do we already manage other types at the FQDN?
+    1. We'll happily add new record types to our existing ownership record.
+       This'll happen if you add IPv6 addresses to your existing ingress controller.
