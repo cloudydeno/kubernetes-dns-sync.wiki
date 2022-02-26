@@ -77,13 +77,15 @@ in late 2020 and ran into numerous issues:
 1. CRD source lacks event stream support
     1. [Open PR: adding CRD watching](https://github.com/kubernetes-sigs/external-dns/pull/2220)
 1. CRD source doesn't provide strong feedback in Status key
-    1. [Closed issue: request for stronger Status, auto-closed as stale](https://github.com/kubernetes-sigs/external-dns/issues/2092)
+    1. [Closed-as-stale issue: request for stronger Status](https://github.com/kubernetes-sigs/external-dns/issues/2092)
 1. Need to run multiple external-dns instances for multi-provider, differing annotation filters, etc
     1. I was up to 5 for a split-horizon horizon... Should only be 2 at most
     1. [Open issue: Support multiple providers via a CRD operator](https://github.com/kubernetes-sigs/external-dns/issues/1961)
 1. Individual providers like Vultr can be quite behind
     1. Vultr provider entirely lacks multiple-target support (DNS round-robin)
+        * Can't find an issue for this as of Feb 2022
     1. Vultr provider continuously updates on invalid TTL
+        * Can't find an issue for this as of Feb 2022
     1. Vultr provider was using v1 of their API and making repetitive API calls; v2 is the latest API version
         1. [Merged in 2021: use Vultr v2](https://github.com/kubernetes-sigs/external-dns/pull/2121)
 
