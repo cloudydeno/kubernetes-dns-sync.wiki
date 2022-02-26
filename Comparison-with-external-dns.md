@@ -58,7 +58,7 @@ This means that if a managed subdomain (FQDN) also has extra records such as `MX
 This record type ownership is only a concern when inheriting `external-dns` registry records.
 It's highly recommended to run `kubernetes-dns-sync` **without** the `--yes` parameter during first setup.
 
-### Why make another external-dns?
+# Why make another external-dns?
 
 I tried using `external-dns` for more serious DNS management
 (records for a whole zone; such as managing apex records pointing to dual-stack CDNs)
