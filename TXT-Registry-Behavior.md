@@ -45,7 +45,7 @@ several things are checked:
 1. What other ownership `TXT`s already exist? For each ownership record we understand:
     1. If the ownership doesn't have any overlapping types (e.g. `TXT` while we want `A`), disregard it.
     1. If the ownership overlaps, but it's an `owner` value that we are willing to adopt,
-       then we will replace the ownership with our own and continue.
+       then we will continue with our changes and also rewrite the ownership `TXT`.
     1. If the ownership overlaps and isn't adoptable, we'll skip management of the FQDN entirely.
 1. What DNS records types already exist at the FQDN?
     1. If there's any overlap in types (`A` exists and we want `A`), we'll skip management of those types.
